@@ -62,7 +62,10 @@ function App() {
         data.map((country: any) => {
           const [currency]: any = Object.entries(country.currencies);
           const flag = country.flags.png;
-          if (currency) {
+         
+             
+          if (currency && currency[0] !== 'KPW') {
+            //KPW atau Won korea utara tidak dimasukkan karena API exchangeRate tidak mendukung mata uangnya
              options.push({
               image:flag,
               label:currency[0],
